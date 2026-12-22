@@ -77,7 +77,7 @@ def E_p_func(p: Decimal) -> Decimal:
     return Decimal(str(res))
 
 def calc_for_p_gt_2(p: Decimal, b: Decimal = None):
-    """Расчет параметров для 2 <= p < infinity."""
+    """2 <= p < infinity"""
     Ep = E_p_func(p)
     sqrt2 = Decimal(2).sqrt()
     delta_p = min(sqrt2, Ep)
@@ -86,7 +86,7 @@ def calc_for_p_gt_2(p: Decimal, b: Decimal = None):
 
     if b is not None:
         if not (Decimal(0) < b <= Decimal(1)):
-            raise ValueError("b должно принадлежать (0, 1]")
+            raise ValueError("b not in (0, 1]")
         
         p_mp = to_mpf(p)
         b_mp = to_mpf(b)
@@ -130,7 +130,7 @@ def _solve_monotone(func, target, lo, hi):
     f_hi = func(hi) - target
 
     if f_lo > 0 or f_hi < 0:
-        raise ValueError(f"Корень не локализован на [{lo}, {hi}]: f(lo)={f_lo}, f(hi)={f_hi}")
+        raise ValueError(f"The root does not exist")
 
     if f_lo == 0:
         return lo
@@ -267,7 +267,7 @@ def x_func(p: Decimal, b: Decimal) -> Decimal:
 
 
 def y_func(p: Decimal, b: Decimal) -> Decimal:
-    """Вычисляет y(p, b)."""
+    """y(p, b)"""
     p_mp = to_mpf(p)
     b_mp = to_mpf(b)
 
@@ -288,7 +288,7 @@ def y_func(p: Decimal, b: Decimal) -> Decimal:
         # 1 - 1/(2^p - 1)
         inner = mp.mpf("1") - mp.mpf("1") / (mp.power(2, p_mp) - 1)
         if inner < 0:
-            raise ValueError("Negative base of exponent for")
+            raise ValueError("Negative base of exponent")
         term = pref * mp.power(inner, (p_mp - 2) / p_mp)
 
     res = mp.sqrt(mp.mpf("0.5") + term)
